@@ -268,7 +268,7 @@ cargo check --manifest-path src-tauri/Cargo.toml
 
 ### Stack
 
-- Tauri 2.12
+- Tauri 2.13
 - React 19 + Vite 8 + TypeScript 6
 - React Router 8 + Redux Toolkit 2
 - @dnd-kit (drag-and-drop)

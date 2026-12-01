@@ -6,6 +6,14 @@
 > Forked on 2026-03-25 from Pomatez v1.10.0.
 > Thanks to the original author for the solid foundation.
 
+## [26.12.1] - TBD
+
+### Changed
+
+- **Tauri was updated to 2.13** — Tauri 2.13, `tauri-build` 2.8, the dialog plugin 2.9 and the matching `@tauri-apps/api`/`@tauri-apps/cli` packages were updated together; on Linux this moves the window, webview and tray stack to GTK 0.19, WebKitGTK bindings 3 and wry 0.58, with no intentional behavior changes.
+- **Rust toolchain was updated** — the pinned toolchain is now Rust 1.100.1 (minimum supported 1.100) across `rust-toolchain.toml`, CI/release workflows and contributor docs.
+- **Project dependencies were refreshed** — the pnpm pin (12.25.1) across `packageManager`, CI/release workflows and the lockfile, React Router 8.5.3, i18next 27.2/react-i18next 18.0.3, Redux Toolkit 2.16, styled-components 6.7, Vite 8.4, JS lint/test tooling and the Rust lockfile transitives were updated without intentional behavior changes; `cookie` and `url` moved to releases that resolve RUSTSEC-2026-0594 and RUSTSEC-2026-0592.
+
 ## [26.11.2] - 2026-11-12
 
 ### Fixed

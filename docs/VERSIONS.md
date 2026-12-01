@@ -13,12 +13,12 @@ documental. Elas nao substituem auditoria oficial em registry/changelog.
 
 | Item           | Versao declarada | Fonte local                                                                            | Data consulta oficial                                                  | Status                                                                                                      |
 | -------------- | ---------------: | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Pomodoroz      |        `26.11.1` | `package.json`, `src-tauri/Cargo.toml`                                                 | local                                                                  | versao interna sincronizada                                                                                 |
-| pnpm           |        `12.18.0` | `packageManager` em `package.json`                                                     | 2026-11-12 ([npm](https://www.npmjs.com/package/pnpm))                 | pin, workflows e boot document do lockfile alinhados                                                        |
+| Pomodoroz      |        `26.11.2` | `package.json`, `src-tauri/Cargo.toml`                                                 | local                                                                  | versao interna sincronizada                                                                                 |
+| pnpm           |        `12.25.1` | `packageManager` em `package.json`                                                     | 2026-12-01 ([npm](https://www.npmjs.com/package/pnpm))                 | pin, workflows e boot document do lockfile alinhados                                                        |
 | Node           |             `24` | `node-version` nos workflows                                                           | 2026-11-12 ([nodejs.org](https://nodejs.org/dist/index.json))          | mantido: 24 segue LTS; Node e so build-time e nada no typecheck consome tipos do Node                       |
 | Rust edition   |           `2024` | `src-tauri/Cargo.toml`                                                                 | local                                                                  | edicao do projeto                                                                                           |
-| Rust toolchain |         `1.99.1` | [manifesto stable oficial](https://static.rust-lang.org/dist/channel-rust-stable.toml) | 2026-11-12                                                             | fixada em `rust-toolchain.toml`                                                                             |
-| Rust minimo    |           `1.99` | `src-tauri/Cargo.toml`                                                                 | 2026-11-12                                                             | serie minima suportada                                                                                      |
+| Rust toolchain |        `1.100.1` | [manifesto stable oficial](https://static.rust-lang.org/dist/channel-rust-stable.toml) | 2026-12-01                                                             | fixada em `rust-toolchain.toml`                                                                             |
+| Rust minimo    |          `1.100` | `src-tauri/Cargo.toml`                                                                 | 2026-12-01                                                             | serie minima suportada                                                                                      |
 | OpenSpec       |         `1.14.1` | CLI instalada (`openspec --version`)                                                   | 2026-11-12 ([npm](https://www.npmjs.com/package/@fission-ai/openspec)) | segurado: 2.0.0 (2026-11-11) remove os comandos `/opsx:*`; atualizar e tarefa propria pela politica central |
 
 ## Atualizacoes futuras da toolchain Rust
@@ -29,19 +29,21 @@ conjuntamente `rust-toolchain.toml`, o MSRV em `src-tauri/Cargo.toml` e os
 pins de `dtolnay/rust-toolchain` em `.github/workflows/ci.yml` e
 `.github/workflows/release-autoupdate.yml`, e executa o gate Rust/Tauri
 aplicavel. Dependencias, edition e lockfiles nao mudam como efeito colateral.
+Quando `dtolnay/rust-toolchain` ainda nao tem ref para a versao exata, o
+workflow fixa o action por SHA de commit e passa `with: toolchain: <versao>`.
 
 ## Dependencias principais declaradas
 
 | Pacote/crate      | Versao declarada | Fonte local            | Data consulta oficial                                             | Status                                                                             |
 | ----------------- | ---------------: | ---------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `@tauri-apps/api` |         `2.12.4` | `package.json`         | 2026-10-29 ([npm](https://www.npmjs.com/package/@tauri-apps/api)) | patch de seguranca aplicado                                                        |
-| `@tauri-apps/cli` |         `2.12.4` | `package.json`         | 2026-10-29 ([npm](https://www.npmjs.com/package/@tauri-apps/cli)) | patch de seguranca aplicado                                                        |
-| `tauri`           |         `2.12.5` | `src-tauri/Cargo.toml` | 2026-10-29 ([crates.io](https://crates.io/crates/tauri))          | patch de seguranca aplicado                                                        |
+| `@tauri-apps/api` |         `2.13.0` | `package.json`         | 2026-12-01 ([npm](https://www.npmjs.com/package/@tauri-apps/api)) | atualizado (minor)                                                                 |
+| `@tauri-apps/cli` |         `2.13.0` | `package.json`         | 2026-12-01 ([npm](https://www.npmjs.com/package/@tauri-apps/cli)) | atualizado (minor)                                                                 |
+| `tauri`           |         `2.13.0` | `src-tauri/Cargo.toml` | 2026-12-01 ([crates.io](https://crates.io/crates/tauri))          | atualizado (minor)                                                                 |
 | `react`           |         `19.3.1` | `package.json`         | 2026-11-03 ([npm](https://www.npmjs.com/package/react))           | atualizado (minor)                                                                 |
 | `react-dom`       |         `19.3.1` | `package.json`         | 2026-11-03 ([npm](https://www.npmjs.com/package/react-dom))       | atualizado (minor)                                                                 |
-| `react-router`    |          `8.5.1` | `package.json`         | 2026-11-12 ([npm](https://www.npmjs.com/package/react-router))    | atualizado (major)                                                                 |
-| `typescript`      |          `6.0.3` | `package.json`         | 2026-11-12 ([npm](https://www.npmjs.com/package/typescript))      | segurado: `@typescript-eslint` 8.72.2 exige `typescript <6.1.0` e quebra com 7.0.2 |
-| `vite`            |         `^8.3.8` | `package.json`         | 2026-11-12 ([npm](https://www.npmjs.com/package/vite))            | atualizado (patch)                                                                 |
+| `react-router`    |          `8.5.3` | `package.json`         | 2026-12-01 ([npm](https://www.npmjs.com/package/react-router))    | atualizado (patch)                                                                 |
+| `typescript`      |          `6.0.3` | `package.json`         | 2026-12-01 ([npm](https://www.npmjs.com/package/typescript))      | segurado: `@typescript-eslint` 8.74.0 exige `typescript <6.1.0` e quebra com 7.0.2 |
+| `vite`            |         `^8.4.0` | `package.json`         | 2026-12-01 ([npm](https://www.npmjs.com/package/vite))            | atualizado (minor)                                                                 |
 | `rodio`           |         `0.23.0` | `src-tauri/Cargo.toml` | 2026-11-12 ([crates.io](https://crates.io/crates/rodio))          | atualizado (0.x minor)                                                             |
 
 ## Politica de updates
@@ -92,3 +94,16 @@ aplicavel. Dependencias, edition e lockfiles nao mudam como efeito colateral.
   (`pnpm update --lockfile-only`, `cargo update`). `rustix` 1.1.6 resolve o
   RUSTSEC-2026-0486. Continuam segurados `typescript` 7 (lint sem suporte),
   Node 26 e OpenSpec 2.0.0.
+- 2026-12-01: atualizacao na `main`, um commit por bloco, com o gate do CI
+  passando localmente em cada um: `cookie` 0.18.3 e `url` 2.5.9 resolvem o
+  RUSTSEC-2026-0594 e o RUSTSEC-2026-0592; RUSTSEC-2026-0543 (`chrono`, so
+  dependencia opcional nao compilada) entrou nas excecoes; pnpm 12.25.1;
+  tooling JS (`@typescript-eslint/*` 8.74.0, eslint 10.16.0, `@eslint-react`
+  5.30.7, prettier 3.10.1, lint-staged 17.6.3, vitest 5.1.2, vite 8.4.0,
+  `@types/node` 26.6.11, `@types/react` 19.3.3); runtime JS (`react-router`
+  8.5.3, `i18next` 27.2.10, `react-i18next` 18.0.3, RTK 2.16.0,
+  styled-components 6.7.0); lock Rust renovado; Tauri 2.13.0 com `tauri-build`
+  2.8.0, `tauri-plugin-dialog` 2.9.0 e `@tauri-apps/*` 2.13.0 (Linux em gtk
+  0.19, webkit2gtk 3, wry 0.58), o que tirou `glib` 0.18 e `proc-macro-error`
+  do lock e suas excecoes; toolchain Rust 1.100.1 com MSRV 1.100. Continuam
+  segurados `typescript` 7 (lint sem suporte) e Node 26.
