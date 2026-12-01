@@ -53,7 +53,9 @@ jobs:
           corepack prepare pnpm@12.25.1 --activate
 
       - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@1.99.1
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master de 2026-11-15; ainda nao ha ref 1.100.1
+        with:
+          toolchain: 1.100.1
 
       - name: Cache Rust build
         uses: Swatinem/rust-cache@v2
@@ -200,7 +202,9 @@ jobs:
           corepack prepare pnpm@12.25.1 --activate
 
       - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@1.99.1
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master de 2026-11-15; ainda nao ha ref 1.100.1
+        with:
+          toolchain: 1.100.1
 
       - name: Cache Rust build
         uses: Swatinem/rust-cache@v2
