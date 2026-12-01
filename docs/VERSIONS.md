@@ -11,15 +11,15 @@ documental. Elas nao substituem auditoria oficial em registry/changelog.
 
 ## Runtime e app
 
-| Item           | Versao declarada | Fonte local                                                                            | Data consulta oficial                                                  | Status                                                                                                      |
-| -------------- | ---------------: | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Pomodoroz      |        `26.11.2` | `package.json`, `src-tauri/Cargo.toml`                                                 | local                                                                  | versao interna sincronizada                                                                                 |
-| pnpm           |        `12.25.1` | `packageManager` em `package.json`                                                     | 2026-12-01 ([npm](https://www.npmjs.com/package/pnpm))                 | pin, workflows e boot document do lockfile alinhados                                                        |
-| Node           |             `24` | `node-version` nos workflows                                                           | 2026-11-12 ([nodejs.org](https://nodejs.org/dist/index.json))          | mantido: 24 segue LTS; Node e so build-time e nada no typecheck consome tipos do Node                       |
-| Rust edition   |           `2024` | `src-tauri/Cargo.toml`                                                                 | local                                                                  | edicao do projeto                                                                                           |
-| Rust toolchain |        `1.100.1` | [manifesto stable oficial](https://static.rust-lang.org/dist/channel-rust-stable.toml) | 2026-12-01                                                             | fixada em `rust-toolchain.toml`                                                                             |
-| Rust minimo    |          `1.100` | `src-tauri/Cargo.toml`                                                                 | 2026-12-01                                                             | serie minima suportada                                                                                      |
-| OpenSpec       |         `1.14.1` | CLI instalada (`openspec --version`)                                                   | 2026-11-12 ([npm](https://www.npmjs.com/package/@fission-ai/openspec)) | segurado: 2.0.0 (2026-11-11) remove os comandos `/opsx:*`; atualizar e tarefa propria pela politica central |
+| Item           |                  Versao declarada | Fonte local                                                                                          | Data consulta oficial                                         | Status                                                                                                  |
+| -------------- | --------------------------------: | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Pomodoroz      |                         `26.11.2` | `package.json`, `src-tauri/Cargo.toml`                                                               | local                                                         | versao interna sincronizada                                                                             |
+| pnpm           |                         `12.25.1` | `packageManager` em `package.json`                                                                   | 2026-12-01 ([npm](https://www.npmjs.com/package/pnpm))        | pin, workflows e boot document do lockfile alinhados                                                    |
+| Node           |                              `24` | `node-version` nos workflows                                                                         | 2026-11-12 ([nodejs.org](https://nodejs.org/dist/index.json)) | mantido: 24 segue LTS; Node e so build-time e nada no typecheck consome tipos do Node                   |
+| Rust edition   |                            `2024` | `src-tauri/Cargo.toml`                                                                               | local                                                         | edicao do projeto                                                                                       |
+| Rust toolchain |                         `1.100.1` | [manifesto stable oficial](https://static.rust-lang.org/dist/channel-rust-stable.toml)               | 2026-12-01                                                    | fixada em `rust-toolchain.toml`                                                                         |
+| Rust minimo    |                           `1.100` | `src-tauri/Cargo.toml`                                                                               | 2026-12-01                                                    | serie minima suportada                                                                                  |
+| OpenSpec       | Normativa central (sem pin local) | [Politica](../../../OPENSPEC_PROJETOS.md) e [mantenedor](../../../_manutencao/openspec-atualizar.sh) | 2026-11-13 (centralizacao documental)                         | Versao em `NORMATIVE_OPENSPEC_VERSION`; a retencao de 2026-11-12 e registro historico, nao pin vigente. |
 
 ## Atualizacoes futuras da toolchain Rust
 
@@ -53,6 +53,8 @@ workflow fixa o action por SHA de commit e passa `with: toolchain: <versao>`.
 - Atualizar changelogs antes de tag/release.
 
 ## Historico
+
+Registros de OpenSpec abaixo sao historicos; versoes e aliases nao definem o fluxo vigente.
 
 - 2026-06-12: arquivo criado durante padronizacao documental do Lote 5 com base
   nos manifests locais.
@@ -94,6 +96,7 @@ workflow fixa o action por SHA de commit e passa `with: toolchain: <versao>`.
   (`pnpm update --lockfile-only`, `cargo update`). `rustix` 1.1.6 resolve o
   RUSTSEC-2026-0486. Continuam segurados `typescript` 7 (lint sem suporte),
   Node 26 e OpenSpec 2.0.0.
+- 2026-11-12: a fotografia do ferramental registrava OpenSpec CLI 1.14.1 mantido enquanto a migracao era tratada pela politica central; nao constitui retencao vigente.
 - 2026-12-01: atualizacao na `main`, um commit por bloco, com o gate do CI
   passando localmente em cada um: `cookie` 0.18.3 e `url` 2.5.9 resolvem o
   RUSTSEC-2026-0594 e o RUSTSEC-2026-0592; RUSTSEC-2026-0543 (`chrono`, so

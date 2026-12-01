@@ -54,6 +54,5 @@ Use `scripts/dev-full.sh` para o fluxo rico de desenvolvimento e
 
 ## OpenSpec
 
-Politica comum: [OpenSpec nos projetos](../../OPENSPEC_PROJETOS.md).
-Use OpenSpec somente para entrega operacional verificavel; ajustes documentais
-pequenos podem ser feitos diretamente.
+Siga a secao `## OpenSpec` do [AGENTS.md](AGENTS.md), que aponta para a politica
+comum e registra o estado e as excecoes locais.
