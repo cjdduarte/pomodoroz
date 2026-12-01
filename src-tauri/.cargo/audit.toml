@@ -17,4 +17,8 @@ ignore = [
   "RUSTSEC-2026-0370", # zvariant - unmaintained
   "RUSTSEC-2026-0371", # zbus_names - unmaintained
   "RUSTSEC-2026-0372", # zvariant_derive - unmaintained
+  # chrono so entra no lock como dependencia opcional do serde_with (via
+  # tauri-utils) e nao e compilado (`cargo tree -i chrono` vazio). Sem versao
+  # mantida em 2026-12-01; remover quando sair do Cargo.lock.
+  "RUSTSEC-2026-0543", # chrono - unmaintained
 ]
