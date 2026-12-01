@@ -2,7 +2,7 @@
   "name": "pomodoroz",
   "private": true,
   "version": "26.11.2",
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.25.1",
   "license": "MIT",
   "author": {
     "name": "Carlos Duarte",
