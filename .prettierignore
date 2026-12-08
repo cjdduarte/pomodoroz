@@ -6,3 +6,6 @@
 *build/
 
 *.cache/
+
+# Gerado pelo OpenSpec; formatar aqui faz o update sobrescrever as edicoes
+.agents/skills/openspec-*/
