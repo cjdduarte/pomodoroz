@@ -12,6 +12,10 @@
 
 - **Notificações no Linux mostram o nome do app** — as notificações de desktop agora se identificam como "Pomodoroz" em vez do nome do executável `pomodoroz_tauri`; no Linux elas são enviadas pelo `notify-rust` (já dependência transitiva do plugin de notificação) com o nome do produto como `appname`, enquanto Windows e macOS continuam usando o `tauri-plugin-notification`.
 
+### Alterado
+
+- **Pequenas atualizações de bibliotecas** — atualizações pequenas de bibliotecas e ferramentas do projeto, sem mudanças intencionais de comportamento.
+
 ## [26.12.1] - 2026-12-01
 
 ### Alterado

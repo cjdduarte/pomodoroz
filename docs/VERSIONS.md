@@ -13,8 +13,8 @@ documental. Elas nao substituem auditoria oficial em registry/changelog.
 
 | Item           |                  Versao declarada | Fonte local                                                                                          | Data consulta oficial                                         | Status                                                                                                  |
 | -------------- | --------------------------------: | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Pomodoroz      |                         `26.11.2` | `package.json`, `src-tauri/Cargo.toml`                                                               | local                                                         | versao interna sincronizada                                                                             |
-| pnpm           |                         `12.25.1` | `packageManager` em `package.json`                                                                   | 2026-12-01 ([npm](https://www.npmjs.com/package/pnpm))        | pin, workflows e boot document do lockfile alinhados                                                    |
+| Pomodoroz      |                         `26.12.2` | `package.json`, `src-tauri/Cargo.toml`                                                               | local                                                         | versao interna sincronizada                                                                             |
+| pnpm           |                         `12.29.0` | `packageManager` em `package.json`                                                                   | 2026-12-11 ([npm](https://www.npmjs.com/package/pnpm))        | pin, workflows e boot document do lockfile alinhados                                                    |
 | Node           |                              `24` | `node-version` nos workflows                                                                         | 2026-11-12 ([nodejs.org](https://nodejs.org/dist/index.json)) | mantido: 24 segue LTS; Node e so build-time e nada no typecheck consome tipos do Node                   |
 | Rust edition   |                            `2024` | `src-tauri/Cargo.toml`                                                                               | local                                                         | edicao do projeto                                                                                       |
 | Rust toolchain |                         `1.100.1` | [manifesto stable oficial](https://static.rust-lang.org/dist/channel-rust-stable.toml)               | 2026-12-01                                                    | fixada em `rust-toolchain.toml`                                                                         |
@@ -41,9 +41,9 @@ workflow fixa o action por SHA de commit e passa `with: toolchain: <versao>`.
 | `tauri`           |         `2.13.0` | `src-tauri/Cargo.toml` | 2026-12-01 ([crates.io](https://crates.io/crates/tauri))          | atualizado (minor)                                                                 |
 | `react`           |         `19.3.1` | `package.json`         | 2026-11-03 ([npm](https://www.npmjs.com/package/react))           | atualizado (minor)                                                                 |
 | `react-dom`       |         `19.3.1` | `package.json`         | 2026-11-03 ([npm](https://www.npmjs.com/package/react-dom))       | atualizado (minor)                                                                 |
-| `react-router`    |          `8.5.3` | `package.json`         | 2026-12-01 ([npm](https://www.npmjs.com/package/react-router))    | atualizado (patch)                                                                 |
+| `react-router`    |          `8.5.4` | `package.json`         | 2026-12-11 ([npm](https://www.npmjs.com/package/react-router))    | atualizado (patch)                                                                 |
 | `typescript`      |          `6.0.3` | `package.json`         | 2026-12-01 ([npm](https://www.npmjs.com/package/typescript))      | segurado: `@typescript-eslint` 8.74.0 exige `typescript <6.1.0` e quebra com 7.0.2 |
-| `vite`            |         `^8.4.0` | `package.json`         | 2026-12-01 ([npm](https://www.npmjs.com/package/vite))            | atualizado (minor)                                                                 |
+| `vite`            |         `^8.4.2` | `package.json`         | 2026-12-11 ([npm](https://www.npmjs.com/package/vite))            | atualizado (patch)                                                                 |
 | `rodio`           |         `0.23.0` | `src-tauri/Cargo.toml` | 2026-11-12 ([crates.io](https://crates.io/crates/rodio))          | atualizado (0.x minor)                                                             |
 
 ## Politica de updates
@@ -110,3 +110,10 @@ Registros de OpenSpec abaixo sao historicos; versoes e aliases nao definem o flu
   0.19, webkit2gtk 3, wry 0.58), o que tirou `glib` 0.18 e `proc-macro-error`
   do lock e suas excecoes; toolchain Rust 1.100.1 com MSRV 1.100. Continuam
   segurados `typescript` 7 (lint sem suporte) e Node 26.
+- 2026-12-11: atualizacoes pequenas: pnpm 12.29.0; tooling JS (`@eslint-react`
+  5.30.8, `@typescript-eslint/*` 8.75.0, `@vitejs/plugin-react` 6.3.1, globals
+  17.15.0, lint-staged 17.7.0, prettier 3.10.2, vite 8.4.2); runtime JS
+  (`react-router` 8.5.4, `i18next` 27.2.11); Rust `serde` 1.0.230 e
+  `serde_json` 1.0.157 (resolve RUSTSEC-2026-0649, -0650 e -0659) e
+  `pin-project-lite` 0.2.19 (a 0.2.18 foi yanked). `cargo audit --deny
+warnings` limpo.
