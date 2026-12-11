@@ -63,12 +63,10 @@ const sendTauriNativeNotification = async (
   title: string,
   options: NotificationOptions
 ) => {
-  await invoke("plugin:notification|notify", {
-    options: {
-      title,
-      body: options.body,
-      icon: options.icon,
-    },
+  await invoke("show_desktop_notification", {
+    title,
+    body: options.body,
+    icon: options.icon,
   }).catch((error: unknown) => {
     console.warn(
       "[TAURI Notification] Falha ao enviar notificação:",

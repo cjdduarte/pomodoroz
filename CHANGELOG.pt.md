@@ -6,6 +6,12 @@
 > Fork iniciado em 2026-03-25 a partir do Pomatez v1.10.0.
 > Agradecimento ao autor original pela base sólida.
 
+## [26.12.2] - 2026-12-11
+
+### Corrigido
+
+- **Notificações no Linux mostram o nome do app** — as notificações de desktop agora se identificam como "Pomodoroz" em vez do nome do executável `pomodoroz_tauri`; no Linux elas são enviadas pelo `notify-rust` (já dependência transitiva do plugin de notificação) com o nome do produto como `appname`, enquanto Windows e macOS continuam usando o `tauri-plugin-notification`.
+
 ## [26.12.1] - 2026-12-01
 
 ### Alterado

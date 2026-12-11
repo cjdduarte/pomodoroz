@@ -587,6 +587,49 @@ pub fn import_tasks_json(window: Window) -> Result<(), String> {
     Ok(())
 }
 
+#[tauri::command]
+pub fn show_desktop_notification<R: Runtime>(
+    app: AppHandle<R>,
+    title: String,
+    body: Option<String>,
+    icon: Option<String>,
+) -> Result<(), String> {
+    // No Linux o plugin nao define appname e o servidor mostra o nome do executavel.
+    #[cfg(target_os = "linux")]
+    {
+        let app_name = app.package_info().name.clone();
+        std::thread::spawn(move || {
+            let mut notification = notify_rust::Notification::new();
+            notification.appname(&app_name).summary(&title);
+            if let Some(body) = body {
+                notification.body(&body);
+            }
+            match icon {
+                Some(icon) => notification.icon(&icon),
+                None => notification.auto_icon(),
+            };
+            if let Err(error) = notification.show() {
+                log::warn!("[TAURI Notification] Falha ao enviar notificacao: {error}");
+            }
+        });
+        Ok(())
+    }
+
+    #[cfg(not(target_os = "linux"))]
+    {
+        use tauri_plugin_notification::NotificationExt;
+
+        let mut builder = app.notification().builder().title(title);
+        if let Some(body) = body {
+            builder = builder.body(body);
+        }
+        if let Some(icon) = icon {
+            builder = builder.icon(icon);
+        }
+        builder.show().map_err(map_error)
+    }
+}
+
 #[tauri::command(rename_all = "camelCase")]
 pub fn play_notification_sound(wav_bytes: Vec<u8>, delay_ms: Option<u64>) -> Result<(), String> {
     if wav_bytes.is_empty() {

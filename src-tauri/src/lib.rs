@@ -6,7 +6,8 @@ use commands::window_bridge::{
     compact_expand_focus_extension, compact_expand_to_height, export_tasks_json, import_tasks_json,
     is_updater_channel_supported, minimize_window, play_notification_sound, restart_app,
     set_always_on_top, set_compact_mode, set_fullscreen_break, set_native_titlebar,
-    set_tray_behavior, set_tray_copy, set_tray_icon, set_ui_theme, show_window, start_window_drag,
+    set_tray_behavior, set_tray_copy, set_tray_icon, set_ui_theme, show_desktop_notification,
+    show_window, start_window_drag,
 };
 #[cfg(target_os = "linux")]
 use constants::WINDOW_RESTORED_EVENT;
@@ -274,6 +275,7 @@ pub fn run() {
             export_tasks_json,
             import_tasks_json,
             play_notification_sound,
+            show_desktop_notification,
             set_tray_behavior,
             set_tray_copy,
             set_tray_icon

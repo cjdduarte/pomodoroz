@@ -3153,6 +3153,7 @@ name = "pomodoroz_tauri"
 version = "26.12.1"
 dependencies = [
  "log",
+ "notify-rust",
  "rodio",
  "serde",
  "serde_json",
